@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <title>WashPal</title>
+</head>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: white;
+}
+
+.btn {
+  background: white;
+  font-size: 18px;
+  width: 85%;
+  /* height: 120px; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  border: none;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.1) inset;
+  display: flex;
+  /* align-items: center; */
+  /* justify-content: space-between; */
+  padding: 0 20px;
+  z-index: 1000;
+  margin-top: 20px;
+}
+
+.btn h1 {
+  margin: 0 auto;
+  font-size:18px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+margin-bottom: 20px;
+font-weight: 600;
+font-style: Semi Bold;
+font-size: 18px;
+leading-trim: NONE;
+line-height: 123%;
+letter-spacing: -1%;
+text-align: center;
+vertical-align: bottom;
+margin-top: 15px;
+
+}
+
+.btn img {
+  width: 24;
+height: 24;
+angle: 0 deg;
+opacity: 1;
+top: 8px;
+left: 8px;
+
+}
+
+
+.styled-form {
+  width: 320px;
+  margin: 80px auto 80px; /* 👈 Push form down to leave space for fixed button */
+  padding: 10px;
+  background-color: #fff;
+}
+
+
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-group label {
+  position: absolute;
+  top: -7px;
+  left: 15px;
+  font-size: 12px;
+  background-color: #fff  !important;
+  padding: 0 4px;
+  color: #888;
+  pointer-events: none;
+  /* height: 100px !important; */
+}
+
+.input-group input {
+  width: 280px;
+  padding: 14px 40px 14px 15px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #000; /* Ensures text is visible */
+  background-color: #fff;
+}
+
+.input-group input::placeholder {
+  color: transparent; /* Keeps label floated */
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  font-size: 16px;
+} .create{
+  font-family: Inter;
+font-weight: 600;
+font-style: Semi Bold;
+font-size: 18px;
+leading-trim: NONE;
+line-height: 123%;
+letter-spacing: -1%;
+text-align: center;
+vertical-align: bottom;
+
+}.h4{
+  font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 140%;
+letter-spacing: 0px;
+text-align: center;
+color: #6B7280;
+;
+}
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #aaa;
+  font-size: 16px;
+}.btns{
+  color: white;
+    width: 100%;
+    height: 44;
+    border-radius: 100px;
+    angle: 0 deg;
+    opacity: 1;
+    gap: 4px;
+    padding-top: 14px;
+    padding-right: 12px;
+    padding-bottom: 14px;
+    padding-left: 12px;
+    background-color: #59A1F4;
+    border: #59A1F4;
+
+}.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+}
+
+.footer p {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #6B7280;
+  font-family: Inter;
+font-weight: 400;
+font-style: Regular;
+font-size: 13px;
+leading-trim: NONE;
+line-height: 144%;
+letter-spacing: 0px;
+text-align: center;
+
+}
+
+.footer .btns {
+  margin: 10px 0;
+    padding: 12px 24px;
+    background-color: #59A1F4;
+    color: white;
+    border: none;
+    border-radius: 68px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.footer a {
+  color: #007BFF;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+
+</style>
+<body>
+  <div class="btn" onclick="previous()">
+   
+    <h1 style="margin-bottom: 20px !important;">Login</h1>
+   
+  </div>
+    <form class="styled-form">
+    
+
+      <h4 id="confrimed" style="color:red; display:none;"></h4>
+        <div class="input-group">
+          <label for="email">Phone number</label>
+          <input type="email" id="email" name="email" placeholder="Enter phone number " />
+        </div>
+      
+        <div class="input-group password-wrapper">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="user_password" placeholder="Enter password" />
+          <i class="fa-solid fa-eye-slash toggle-password" onclick="togglePassword('password', this)"></i>
+        </div>
+        
+     
+        
+      </form>
+      <div class="footer">
+
+        
+        <button class="btns" id="login">Login    <i id="loginLoader" class="fa fa-spinner fa-spin" style="display: none;"></i></button>
+      
+
+      </div>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <script src="./js/custom.js"></script>
+      <script>
+        function previous(){
+          console.log("hello");
+            window.location="index.html";
+        }
+      
+      </script>
+          <script>
+            function togglePassword(fieldId, iconElement) {
+                let passwordField = document.getElementById(fieldId);
+                if (passwordField.type === "password") {
+                    passwordField.type = "text";
+                    iconElement.classList.remove("fa-eye-slash");
+                    iconElement.classList.add("fa-eye");
+                } else {
+                    passwordField.type = "password";
+                    iconElement.classList.remove("fa-eye");
+                    iconElement.classList.add("fa-eye-slash");
+                }
+            }
+          </script>
+
+</body>
+
+</html>
